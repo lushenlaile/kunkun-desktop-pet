@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "intensity": 0.92,
+  "pink": "#F04FB3",
+  "highlight": "#FFE0F6",
+  "startSeconds": 1.75,
+  "recallEndSeconds": 2.66,
+  "shrinkStartSeconds": 3.64,
+  "endSeconds": 4.25
+}

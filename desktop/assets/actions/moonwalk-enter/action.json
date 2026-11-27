@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "moonwalk-enter",
+  "name": "太空步入场",
+  "mode": "once",
+  "poseTweenMs": 90,
+  "frames": [
+    {"durationMs": 235, "layers": [{"image": "character-poses.png", "source": [0, 0, 443, 443], "destination": [137.5, -206.75, 221.5, 221.5], "track": "actor", "curve": "linear"}]},
+    {"durationMs": 225, "layers": [{"image": "character-poses.png", "source": [443, 0, 444, 443], "destination": [112.5, -206.75, 222.0, 221.5], "track": "actor", "curve": "linear"}]},
+    {"durationMs": 225, "layers": [{"image": "character-poses.png", "source": [887, 0, 443, 443], "destination": [87.5, -206.75, 221.5, 221.5], "track": "actor", "curve": "linear"}]},
+    {"durationMs": 235, "layers": [{"image": "character-poses.png", "source": [1330, 0, 444, 443], "destination": [59.5, -206.25, 222.0, 221.5], "track": "actor", "curve": "linear"}]},
+    {"durationMs": 235, "layers": [{"image": "character-poses.png", "source": [0, 443, 443, 444], "destination": [30.5, -207.75, 221.5, 222.0], "track": "actor", "curve": "linear"}]},
+    {"durationMs": 235, "layers": [{"image": "character-poses.png", "source": [443, 443, 444, 444], "destination": [6.5, -207.25, 222.0, 222.0], "track": "actor", "curve": "linear"}]},
+    {"durationMs": 235, "layers": [{"image": "character-poses.png", "source": [0, 0, 443, 443], "destination": [-18.5, -206.75, 221.5, 221.5], "track": "actor", "curve": "linear"}]},
+    {"durationMs": 225, "layers": [{"image": "character-poses.png", "source": [443, 0, 444, 443], "destination": [-44.5, -206.75, 222.0, 221.5], "track": "actor", "curve": "linear"}]},
+    {"durationMs": 225, "layers": [{"image": "character-poses.png", "source": [887, 0, 443, 443], "destination": [-68.5, -206.75, 221.5, 221.5], "track": "actor", "curve": "linear"}]},
+    {"durationMs": 205, "layers": [{"image": "character-poses.png", "source": [1330, 0, 444, 443], "destination": [-90.5, -206.25, 222.0, 221.5], "track": "actor", "curve": "linear"}]},
+    {"durationMs": 155, "layers": [{"image": "character-poses.png", "source": [0, 443, 443, 444], "destination": [-110.5, -207.75, 221.5, 222.0], "track": "actor", "curve": "linear"}]},
+    {"durationMs": 100, "layers": [{"image": "character-poses.png", "source": [887, 443, 443, 444], "destination": [-117.5, -207.25, 221.5, 222.0], "track": "actor", "curve": "linear"}]},
+    {"durationMs": 110, "layers": [{"image": "character-poses.png", "source": [887, 443, 443, 444], "destination": [-116.5, -207.25, 221.5, 222.0], "track": "actor", "curve": "linear"}, {"image": "prop-atlas.png", "source": [1347, 330, 99, 99], "destination": [-199.0, -44.0, 44, 44], "track": "basketball", "stageSpace": true, "rotation": 133, "curve": "linear", "clipEllipse": true}]},
+    {"durationMs": 145, "layers": [{"image": "character-poses.png", "source": [1330, 443, 444, 444], "destination": [-114.5, -207.75, 222.0, 222.0], "track": "actor", "curve": "linear"}, {"image": "prop-atlas.png", "source": [1347, 330, 99, 99], "destination": [-162.0, -44.0, 44, 44], "track": "basketball", "stageSpace": true, "rotation": 187, "curve": "linear", "clipEllipse": true}]},
+    {"durationMs": 200, "layers": [{"image": "character-poses.png", "source": [1330, 443, 444, 444], "destination": [-112.5, -207.75, 222.0, 222.0], "track": "actor", "curve": "linear"}, {"image": "prop-atlas.png", "source": [1347, 330, 99, 99], "destination": [-118.0, -44.0, 44, 44], "track": "basketball", "stageSpace": true, "rotation": 246, "curve": "rise", "clipEllipse": true}]},
+    {"durationMs": 155, "layers": [{"image": "character-poses.png", "source": [1330, 443, 444, 444], "destination": [-112.5, -207.75, 222.0, 222.0], "track": "actor", "curve": "linear"}, {"image": "prop-atlas.png", "source": [1347, 330, 99, 99], "destination": [-88.0, -79.0, 46, 46], "track": "basketball", "stageSpace": true, "rotation": 315, "curve": "smooth", "clipEllipse": true}]},
+    {"durationMs": 135, "layers": [{"image": "character-poses.png", "source": [1330, 443, 444, 444], "destination": [-112.5, -207.75, 222.0, 222.0], "track": "actor", "curve": "linear"}, {"image": "prop-atlas.png", "source": [1347, 330, 99, 99], "destination": [-70.0, -79.0, 48, 48], "track": "basketball", "stageSpace": true, "rotation": 360, "curve": "linear", "clipEllipse": true}]},
+    {"durationMs": 150, "layers": [{"image": "idle-poses.png", "source": [0, 0, 443, 443], "destination": [-116.82, -209.385, 219.285, 219.285], "track": "actor", "curve": "smooth"}, {"image": "prop-atlas.png", "source": [1347, 330, 99, 99], "destination": [-68.5, -79.5, 49, 49], "track": "basketball", "stageSpace": true, "rotation": 360, "curve": "linear", "clipEllipse": true}]},
+    {"durationMs": 390, "layers": [{"image": "prop-atlas.png", "source": [0, 0, 443, 443], "destination": [-116.82, -208.89, 219.285, 219.285], "curve": "linear"}]}
+  ],
+  "safeExitFrames": [18]
+}

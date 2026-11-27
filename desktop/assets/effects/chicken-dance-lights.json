@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "palette": ["#2BDFFF", "#FC5BD7", "#FFC557", "#8C7CFF", "#64F7A2"],
+  "intensity": 0.82,
+  "pulseSeconds": 0.72,
+  "colorSeconds": 1.36,
+  "blendSeconds": 0.24,
+  "fadeSeconds": 0.32,
+  "beams": [
+    {"x": 30, "y": 13, "targetX": 148, "width": 51, "sweep": 76, "sweepSeconds": 3.7, "phase": 0.04, "intensity": 0.94},
+    {"x": 270, "y": 13, "targetX": 153, "width": 54, "sweep": 72, "sweepSeconds": 4.4, "phase": 0.58, "intensity": 0.96},
+    {"x": 150, "y": 21, "targetX": 150, "width": 38, "sweep": 59, "sweepSeconds": 5.2, "phase": 0.29, "intensity": 0.58}
+  ]
+}

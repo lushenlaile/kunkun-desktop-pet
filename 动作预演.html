@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>坤坤小黄鸡 · 篮球动作预演</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+      color: #23211d;
+      background: #f7f4ee;
+      --muted: #676157;
+      --line: #e6ded2;
+      --surface: #fffdf9;
+      --accent: #a23c14;
+      --highlight: #ffe2c0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 36px, 1040px); margin: clamp(24px, 6vw, 66px) auto; }
+    h1 { font-size: clamp(26px, 4vw, 42px); letter-spacing: -.035em; margin: 0 0 10px; }
+    p { margin: 0; }
+    .intro { color: var(--muted); font-size: .91rem; line-height: 1.65; }
+    .review {
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(275px, 1.25fr) minmax(325px, 1fr);
+      margin: 22px 0 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 18px 45px #33251110;
+    }
+    .stage {
+      position: relative;
+      min-height: 337px;
+      display: grid;
+      place-content: center;
+      isolation: isolate;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 48% 40%, #fff2d6, #f3e1ca 78%);
+    }
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: radial-gradient(#9a6c422b 1px, transparent 1px) 50% 50% / 18px 18px;
+      mask-image: radial-gradient(ellipse at center, transparent 11%, #000 87%);
+    }
+    .stage::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 167px;
+      height: 22px;
+      left: calc(50% - 83.5px);
+      top: calc(50% + 96px);
+      border-radius: 50%;
+      background: #4a2b1d38;
+      filter: blur(6px);
+    }
+    .stage.dark { background: radial-gradient(ellipse at 48% 45%, #53433a, #2a2524 76%); }
+    .stage.dark::before { background-color: transparent; background-image: radial-gradient(#f1c79a3d 1px, transparent 1px); }
+    .stage.dark::after { background: #100c0b75; }
+    .stage canvas { width: 270px; height: 255px; display: block; cursor: pointer; touch-action: manipulation; }
+    .stage button { position: absolute; right: 14px; top: 14px; font-size: .78rem; }
+    .stage .hint {
+      position: absolute;
+      color: #614d3a;
+      bottom: 11px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-size: .73rem;
+      pointer-events: none;
+    }
+    .stage.dark .hint { color: #eee0d0; }
+    .controls { padding: clamp(19px, 3.3vw, 35px); display: grid; align-content: center; gap: 18px; }
+    .status { color: var(--accent); font-size: .76rem; font-weight: 700; }
+    h2 { margin: 4px 0 0; font-size: clamp(22px, 3vw, 29px); letter-spacing: -.025em; }
+    .time { margin-bottom: 7px; display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .8rem; }
+    output { font-variant-numeric: tabular-nums; }
+    input[type="range"] { display: block; width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; }
+    .actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    button {
+      min-height: 37px;
+      padding: 6px 11px;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font: inherit;
+      font-size: .81rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    button:hover { border-color: #bf9a83; }
+    button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px solid #a23c14; outline-offset: 3px; }
+    button.primary { color: #fffdf9; background: #29241f; border-color: #29241f; }
+    button.primary:hover { background: #44382e; }
+    button[aria-pressed="true"] { color: #8c3414; background: #fff2e2; border-color: #cb9065; }
+    button:disabled, input:disabled { opacity: .5; cursor: default; }
+    .poses { display: grid; gap: 7px; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .pose { min-width: 0; padding: 6px 3px 8px; font-size: .74rem; display: grid; justify-items: center; gap: 3px; text-align: center; white-space: normal; }
+    .thumbnail {
+      height: 54px;
+      width: 54px;
+      max-width: 100%;
+      aspect-ratio: 1;
+      background-image: url("篮球关键姿势.png");
+      background-size: 400% 200%;
+      background-repeat: no-repeat;
+    }
+    .error { color: #ffe2c0; background: #4d2e20; padding: 7px 10px; border-radius: 8px; }
+    @media (max-width: 740px) {
+      .review { grid-template-columns: 1fr; }
+      .stage { min-height: 290px; }
+      .poses { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>坤坤小黄鸡 · 篮球动作预演</h1>
+    <p class="intro">八张关键姿势按节拍切换，用来检查持球、换手和收势。当前只有关键姿势，尚未补中间帧。</p>
+    <section class="review" aria-label="动作播放器">
+      <div id="stage" class="stage">
+        <canvas id="character" width="540" height="510" tabindex="0" aria-label="坤坤小黄鸡。双击或按回车播放整段。"></canvas>
+        <button id="theme" type="button" aria-pressed="false">深色背景</button>
+        <p id="canvasHint" class="hint">双击小黄鸡播放整段</p>
+      </div>
+      <div class="controls">
+        <div>
+          <p class="status" id="status" aria-live="polite">加载图集</p>
+          <h2 id="poseName">抱球待机</h2>
+        </div>
+        <div>
+          <div class="time">
+            <label id="mode" for="position">整段时间轴</label>
+            <output id="time" for="position">0.0 / 7.0 秒</output>
+          </div>
+          <input id="position" type="range" min="0" max="7000" value="0" step="10" disabled>
+        </div>
+        <div class="actions">
+          <button id="full" class="primary" type="button" disabled>播放整段</button>
+          <button id="focus" type="button" disabled>只看运球换手</button>
+          <button id="speed" type="button" aria-pressed="false">0.5 倍速</button>
+        </div>
+        <div class="actions">
+          <button id="previous" type="button" disabled>上一姿势</button>
+          <button id="next" type="button" disabled>下一姿势</button>
+        </div>
+      </div>
+    </section>
+    <nav id="poses" class="poses" aria-label="选择关键姿势"></nav>
+  </main>
+  <script>
+    "use strict";
+
+    // Tile-local anchors, measured at the head center and the lowest planted shoe.
+    const poses = [
+      { name: "抱球待机", x: 236, y: 422 },
+      { name: "屈膝预备", x: 210, y: 422 },
+      { name: "垫步落地", x: 205, y: 422 },
+      { name: "右手低运球", x: 181, y: 417 },
+      { name: "胯下过球", x: 214, y: 412 },
+      { name: "左手接球", x: 207, y: 411 },
+      { name: "身侧高位控球", x: 195, y: 413 },
+      { name: "转身收球", x: 185, y: 414 }
+    ];
+    const fullSequence = {
+      name: "整段时间轴",
+      buttonText: "播放整段",
+      stops: [0, 850, 1500, 2250, 3100, 3800, 4700, 5550, 6450, 7000],
+      frames: [0, 1, 2, 3, 4, 5, 6, 7, 0]
+    };
+    const focusSequence = {
+      name: "运球换手时间轴",
+      buttonText: "只看运球换手",
+      stops: [0, 500, 950, 1350, 2000],
+      frames: [2, 3, 4, 5]
+    };
+
+    const byId = (id) => document.getElementById(id);
+    const stage = byId("stage");
+    const canvas = byId("character");
+    const context = canvas.getContext("2d");
+    const theme = byId("theme");
+    const status = byId("status");
+    const poseName = byId("poseName");
+    const mode = byId("mode");
+    const position = byId("position");
+    const time = byId("time");
+    const full = byId("full");
+    const focus = byId("focus");
+    const speedButton = byId("speed");
+    const previous = byId("previous");
+    const next = byId("next");
+    const poseList = byId("poses");
+    const atlas = new Image();
+    let sequence = fullSequence;
+    let elapsed = 0;
+    let poseIndex = 0;
+    let renderedIndex = -1;
+    let speed = 1;
+    let playing = false;
+    let ready = false;
+    let animationRequest = 0;
+    let lastTick = 0;
+
+    const poseButtons = poses.map((pose, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "pose";
+      button.disabled = true;
+      button.setAttribute("aria-pressed", "false");
+      const thumb = document.createElement("span");
+      thumb.className = "thumbnail";
+      thumb.setAttribute("aria-hidden", "true");
+      thumb.style.backgroundPosition = `${(index % 4) / 3 * 100}% ${index < 4 ? 0 : 100}%`;
+      button.append(thumb, pose.name);
+      button.addEventListener("click", () => selectPose(index));
+      poseList.append(button);
+      return button;
+    });
+
+    function drawPose(index) {
+      if (renderedIndex === index) return;
+      const column = index % 4;
+      const row = Math.floor(index / 4);
+      const left = Math.floor(column * atlas.naturalWidth / 4);
+      const top = Math.floor(row * atlas.naturalHeight / 2);
+      const width = Math.floor((column + 1) * atlas.naturalWidth / 4) - left;
+      const height = Math.floor((row + 1) * atlas.naturalHeight / 2) - top;
+      const anchor = poses[index];
+      const scale = 0.99;
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(
+        atlas, left, top, width, height,
+        canvas.width / 2 - anchor.x * scale, 455 - anchor.y * scale,
+        width * scale, height * scale
+      );
+      poseName.textContent = anchor.name;
+      if (renderedIndex >= 0) poseButtons[renderedIndex].setAttribute("aria-pressed", "false");
+      poseButtons[index].setAttribute("aria-pressed", "true");
+      renderedIndex = index;
+    }
+
+    function duration() {
+      return sequence.stops[sequence.stops.length - 1];
+    }
+
+    function updateTime() {
+      const firstFutureStop = sequence.stops.findIndex((stop) => stop > elapsed);
+      const frame = firstFutureStop === -1 ? sequence.frames.length - 1 : firstFutureStop - 1;
+      poseIndex = sequence.frames[frame];
+      drawPose(poseIndex);
+      position.value = elapsed;
+      const label = `${(elapsed / 1000).toFixed(1)} / ${(duration() / 1000).toFixed(1)} 秒`;
+      if (time.value !== label) time.value = label;
+    }
+
+    function refreshControls(message) {
+      mode.textContent = sequence.name;
+      position.max = duration();
+      full.textContent = sequence === fullSequence && playing ? "暂停整段" : fullSequence.buttonText;
+      focus.textContent = sequence === focusSequence && playing ? "暂停换手片段" : focusSequence.buttonText;
+      status.textContent = message;
+    }
+
+    function pause() {
+      playing = false;
+      cancelAnimationFrame(animationRequest);
+    }
+
+    function tick(now) {
+      if (!playing) return;
+      elapsed = Math.min(duration(), elapsed + (now - lastTick) * speed);
+      lastTick = now;
+      updateTime();
+      if (elapsed < duration()) {
+        animationRequest = requestAnimationFrame(tick);
+      } else {
+        pause();
+        refreshControls(sequence === fullSequence ? "播放结束 · 已回到待机" : "换手片段播放结束");
+      }
+    }
+
+    function play(selected, restart = false) {
+      if (!ready) return;
+      if (playing && sequence === selected && !restart) {
+        pause();
+        refreshControls("已暂停");
+        return;
+      }
+      pause();
+      if (sequence !== selected || elapsed >= duration() || restart) elapsed = 0;
+      sequence = selected;
+      playing = true;
+      lastTick = performance.now();
+      refreshControls(sequence === fullSequence ? "播放整段中" : "播放运球换手中");
+      updateTime();
+      animationRequest = requestAnimationFrame(tick);
+    }
+
+    function selectPose(index) {
+      pause();
+      sequence = fullSequence;
+      elapsed = fullSequence.stops[index];
+      refreshControls("逐姿势检查");
+      updateTime();
+    }
+
+    full.addEventListener("click", () => play(fullSequence));
+    focus.addEventListener("click", () => play(focusSequence));
+    canvas.addEventListener("dblclick", () => play(fullSequence, true));
+    canvas.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      play(fullSequence);
+    });
+    previous.addEventListener("click", () => selectPose((poseIndex + poses.length - 1) % poses.length));
+    next.addEventListener("click", () => selectPose((poseIndex + 1) % poses.length));
+    position.addEventListener("input", () => {
+      pause();
+      elapsed = position.valueAsNumber;
+      refreshControls("时间轴定位");
+      updateTime();
+    });
+    speedButton.addEventListener("click", () => {
+      speed = speed === 1 ? 0.5 : 1;
+      speedButton.setAttribute("aria-pressed", String(speed === 0.5));
+    });
+    theme.addEventListener("click", () => {
+      const dark = stage.classList.toggle("dark");
+      theme.setAttribute("aria-pressed", String(dark));
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden || !playing) return;
+      pause();
+      refreshControls("已暂停");
+    });
+    atlas.addEventListener("load", () => {
+      context.imageSmoothingQuality = "high";
+      ready = true;
+      for (const control of [full, focus, position, previous, next, ...poseButtons]) {
+        control.disabled = false;
+      }
+      refreshControls("待机");
+      updateTime();
+    });
+    atlas.addEventListener("error", () => {
+      status.textContent = "图集加载失败";
+      const hint = byId("canvasHint");
+      hint.textContent = "请将篮球关键姿势.png与此页面放在同一文件夹后重新打开。";
+      hint.classList.add("error");
+    });
+    atlas.src = "篮球关键姿势.png";
+  </script>
+</body>
+</html>
